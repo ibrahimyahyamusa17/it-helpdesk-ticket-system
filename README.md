@@ -2,6 +2,10 @@
 
 A simple, responsive IT Helpdesk application built with HTML, CSS, and vanilla JavaScript. It helps manage support requests, track ticket progress, and monitor helpdesk activities.
 
+## Preview
+
+![IT Helpdesk Dashboard](dashboard.png)
+
 ## Features
 
 - Create, edit, view, and delete support tickets.
