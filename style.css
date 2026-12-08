@@ -1,0 +1,853 @@
+/* ========================================
+   1. GLOBAL STYLES
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+header {
+  background: #172554;
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+#theme-toggle {
+  margin-top: 18px;
+  padding: 11px 18px;
+  background: white;
+  color: #172554;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  background: #e2e8f0;
+}
+
+/* ========================================
+   3. DASHBOARD
+======================================== */
+
+.dashboard {
+  background: white;
+  padding: 25px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard h2 {
+  color: #172554;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  position: relative;
+  background: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  border-top: 4px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.stat-card p {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0f171a;
+}
+
+/* Individual dashboard card colours */
+
+.stat-card:nth-child(1) {
+  border-top-color: #2563eb;
+}
+
+.stat-card:nth-child(2) {
+  border-top-color: #d97706;
+}
+
+.stat-card:nth-child(3) {
+  border-top-color: #7c3aed;
+}
+
+.stat-card:nth-child(4) {
+  border-top-color: #059669;
+}
+
+.stat-card:nth-child(5) {
+  border-top-color: #dc2626;
+}
+
+.stat-card:nth-child(6) {
+  border-top-color: #d97706;
+}
+
+.stat-card:nth-child(7) {
+  border-top-color: #059669;
+}
+
+.stat-card:nth-child(8) {
+  border-top-color: #e11d48;
+}
+
+.dashboard-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+#export-stats {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#export-stats:hover {
+  background: #115e59;
+}
+
+/* ========================================
+   4. TICKET SUBMISSION FORM
+======================================== */
+
+.ticket-form-container {
+  background: white;
+  padding: 25px;
+  margin-top: 35px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-form-container h2 {
+  margin-bottom: 20px;
+  color: #172554;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+#submit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#submit-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ========================================
+   5. SUPPORT TICKETS SECTION
+======================================== */
+
+.ticket-list-section {
+  background: white;
+  padding: 25px;
+  margin-top: 35px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-list-section h2 {
+  color: #172554;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+/* Search, sort, filter and export toolbar */
+
+.ticket-list-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.ticket-list-header p {
+  width: 100%;
+  color: #64748b;
+  font-size: 14px;
+}
+
+#search-tickets {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+#sort-tickets,
+#filter-status {
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#search-tickets:focus,
+#sort-tickets:focus,
+#filter-status:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+#export-tickets {
+  padding: 12px 18px;
+  background: #172554;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#export-tickets:hover {
+  background: #2563eb;
+}
+
+/* ========================================
+   6. TICKET CARDS
+======================================== */
+
+.ticket-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.ticket-card h3,
+.ticket-card p {
+  width: 100%;
+}
+
+.ticket-card h3 {
+  color: #172554;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.ticket-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ticket-card select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+
+.ticket-card button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.view-btn {
+  background: #2563eb;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+}
+
+.edit-btn {
+  background: #0f766e;
+}
+
+.edit-btn:hover {
+  background: #115e59;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 10px;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+/* ========================================
+   7. PRIORITY AND STATUS BADGES
+======================================== */
+
+.priority,
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.priority.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.priority.medium {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.priority.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.open {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-badge.in-progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* ========================================
+   8. PAGINATION
+======================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.pagination button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+#page-info {
+  font-weight: bold;
+}
+
+/* ========================================
+   9. ACTIVITY LOG
+======================================== */
+
+.activity-section {
+  position: relative;
+  background: white;
+  padding: 25px;
+  margin: 30px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.activity-section h2 {
+  display: inline-block;
+  color: #172554;
+  margin-right: 15px;
+  margin-bottom: 15px;
+}
+
+#clear-activity {
+  float: right;
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+#clear-activity:hover {
+  background: #b91c1c;
+}
+
+#activity-list {
+  list-style: none;
+}
+
+#activity-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ========================================
+   10. TICKET DETAILS MODAL
+======================================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  padding: 25px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #ef4444;
+}
+
+#modal-details p {
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+#modal-details strong {
+  color: #1e293b;
+}
+
+/* ========================================
+   11. TOAST NOTIFICATIONS
+======================================== */
+
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.toast {
+  background: #333;
+  color: white;
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   12. DARK MODE
+======================================== */
+
+body.dark-mode {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+body.dark-mode header {
+  background: #172554;
+  color: white;
+}
+
+body.dark-mode .dashboard,
+body.dark-mode .activity-section,
+body.dark-mode .ticket-form-container,
+body.dark-mode .ticket-list-section {
+  background: #172033;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+body.dark-mode .dashboard h2,
+body.dark-mode .activity-section h2,
+body.dark-mode .ticket-form-container h2,
+body.dark-mode .ticket-list-section h2 {
+  color: #f8fafc;
+}
+
+/* Dashboard cards */
+
+body.dark-mode .stat-card {
+  background: #202c40;
+  border-right-color: #3b4b63;
+  border-bottom-color: #3b4b63;
+  border-left-color: #3b4b63;
+}
+
+body.dark-mode .stat-card h3 {
+  color: #cbd5e1;
+}
+
+body.dark-mode .stat-card p {
+  color: white;
+}
+
+/* Ticket cards */
+
+body.dark-mode .ticket-card {
+  background: #202c40;
+  border-color: #3b4b63;
+}
+
+body.dark-mode .ticket-card h3 {
+  color: #f8fafc;
+}
+
+body.dark-mode .ticket-card p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .ticket-card select {
+  background: #263449;
+  color: white;
+  border-color: #64748b;
+}
+
+/* Forms and controls */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #263449;
+  color: white;
+  border: 1px solid #64748b;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #cbd5e1;
+}
+
+body.dark-mode .form-group label {
+  color: #e2e8f0;
+}
+
+/* Ticket toolbar */
+
+body.dark-mode .ticket-list-header {
+  background: #202c40;
+  border-color: #3b4b63;
+}
+
+body.dark-mode .ticket-list-header p {
+  color: #cbd5e1;
+}
+
+body.dark-mode #search-tickets,
+body.dark-mode #sort-tickets,
+body.dark-mode #filter-status {
+  background: #263449;
+  color: white;
+  border-color: #64748b;
+}
+
+body.dark-mode #search-tickets::placeholder {
+  color: #cbd5e1;
+}
+
+body.dark-mode #export-tickets {
+  background: #2563eb;
+}
+
+body.dark-mode #export-tickets:hover {
+  background: #3b82f6;
+}
+
+/* Activity log */
+
+body.dark-mode #activity-list li {
+  background: #202c40;
+  color: #e2e8f0;
+  border-left-color: #60a5fa;
+}
+
+/* Other dark mode elements */
+
+body.dark-mode .empty-message {
+  background: #202c40;
+  color: #cbd5e1;
+}
+
+body.dark-mode .modal-content {
+  background: #172033;
+  color: #f8fafc;
+}
+
+body.dark-mode .modal-content h2,
+body.dark-mode #modal-details p,
+body.dark-mode #modal-details strong {
+  color: #f1f5f9;
+}
+
+body.dark-mode #theme-toggle {
+  background: #334155;
+  color: white;
+}
+
+body.dark-mode #theme-toggle:hover {
+  background: #475569;
+}
+
+body.dark-mode .pagination button:disabled {
+  background: #475569;
+  color: #cbd5e1;
+}
+
+/* ========================================
+   13. RESPONSIVE DESIGN
+======================================== */
+
+/* Tablets and smaller screens */
+
+@media (max-width: 768px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .ticket-card {
+    padding: 15px;
+  }
+
+  .ticket-list-header {
+    align-items: stretch;
+  }
+
+  #search-tickets,
+  #sort-tickets,
+  #filter-status,
+  #export-tickets {
+    width: 100%;
+  }
+}
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .ticket-card {
+    padding: 12px;
+  }
+
+  .ticket-card button,
+  .ticket-card select {
+    max-width: 100%;
+  }
+
+  .ticket-form-container,
+  .ticket-list-section,
+  .dashboard,
+  .activity-section {
+    padding: 18px;
+  }
+
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+}

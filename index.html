@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Helpdesk Ticket System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>IT Helpdesk</h1>
+        <p>Manage and track technical support requests.</p>
+        <button id="theme-toggle">Switch to Dark Mode</button>
+      </header>
+      <main>
+        <section class="dashboard">
+          <h2>Dashboard Overview</h2>
+
+          <div class="stats-container">
+            <div class="stat-card">
+              <h3>Total Tickets</h3>
+              <p id="total-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Open Tickets</h3>
+              <p id="open-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>In Progress</h3>
+              <p id="progress-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Resolved</h3>
+              <p id="resolved-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>High Priority</h3>
+              <p id="high-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Medium Priority</h3>
+              <p id="medium-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Low Priority</h3>
+              <p id="low-tickets">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Overdue Tickets</h3>
+              <p id="overdue-tickets">0</p>
+            </div>
+          </div>
+
+          <div class="dashboard-actions">
+            <button id="export-stats">Export Statistics</button>
+          </div>
+        </section>
+        <section class="activity-section">
+          <h2>Recent Activity</h2>
+          <button id="clear-activity">Clear Activity</button>
+          <ul id="activity-list"></ul>
+        </section>
+        <section class="ticket-form-container">
+          <h2>Submit a Support Ticket</h2>
+          <form id="ticket-form">
+            <div class="form-group">
+              <label for="user-name">Your Name</label>
+              <input
+                id="user-name"
+                type="text"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="issue-title">Issue Title</label>
+              <input
+                id="issue-title"
+                type="text"
+                placeholder="E.g Computer not connecting to Wifi"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="issue-description">Issue Description</label>
+              <textarea
+                id="issue-description"
+                rows="4"
+                placeholder="Describe the technical problem"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="issue-priority">Select Priority</label>
+              <select id="issue-priority" required>
+                <option value="">Select priority</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <button type="submit" id="submit-btn">Submit Ticket</button>
+          </form>
+        </section>
+
+        <section class="ticket-list-section">
+          <h2>Support Tickets</h2>
+
+          <div class="ticket-list-header">
+            <p>View and manage submitted support requests.</p>
+
+            <input
+              type="text"
+              id="search-tickets"
+              placeholder="Search tickets..."
+            />
+
+            <select id="sort-tickets">
+              <option value="default">Default Order</option>
+              <option value="priority">Priority: High to Low</option>
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+
+            <select id="filter-status">
+              <option value="All">All Tickets</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+
+            <button id="export-tickets">Export Tickets</button>
+          </div>
+
+          <div id="tickets-list">
+            <p class="empty-message">No support tickets available yet.</p>
+          </div>
+          <div class="pagination">
+            <button id="prev-page" disabled>Previous</button>
+
+            <span id="page-info">Page 1</span>
+
+            <button id="next-page">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="ticket-modal" class="modal">
+      <div class="modal-content">
+        <button id="close-modal" class="close-btn">&times;</button>
+
+        <h2>Ticket Details</h2>
+
+        <div id="modal-details"></div>
+      </div>
+    </div>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
